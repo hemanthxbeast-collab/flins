@@ -208,7 +208,8 @@ def test_pairing_from_the_dashboard(
     r = dash.post("/pair", data={"token": "T"}, follow_redirects=False)
     assert r.status_code == 303 and started == [True]
     html = dash.get("/pair").text
-    assert "<svg" in html and "Link a device" in html and 'http-equiv="refresh"' in html
+    assert html.split('<div class="qr">')[1].lstrip().startswith("<svg")  # the QR itself
+    assert "Link a device" in html and 'http-equiv="refresh"' in html
 
 
 def test_paired_shows_status(dash: TestClient, settings: Settings) -> None:

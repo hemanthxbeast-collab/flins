@@ -4,8 +4,9 @@ The dashboard's look, written down so every page stays consistent. Source files 
 `src/flins/web/templates/_design/` and are inlined into every page by `base.html`.
 
 ## Principles
-1. **Glass for the chrome, solid for the content.** The navigation bar, toolbars, buttons,
-   chips, the status pill and notices are translucent glass over a soft wallpaper. Cards that
+1. **Glass for the chrome, solid for the content.** The navigation bar, toolbars, the
+   status pill and notices are translucent, blurred glass; buttons and chips use the glass
+   tint without blur. All of it sits over a soft wallpaper. Cards that
    hold messages, tasks and tables are near-solid panels: easier to read, and cheap to draw
    (the inbox can show 100 cards and the graphics card is shared with speech recognition and
    the local AI model).
@@ -25,7 +26,7 @@ The dashboard's look, written down so every page stays consistent. Source files 
 | `base.css` | elements, the wallpaper layer, named text styles |
 | `components.css` | glass, shell and tabs, cards, buttons, inputs, chips, bubbles, tables, empty states, fallbacks, narrow screens |
 | `icons.html` | the icon sprite (24 px grid, 1.75 stroke, round ends) |
-| `ui.html` | macros: `icon(name)`, `head(title, lede)`, `empty(icon, text)` |
+| `ui.html` | macros: `icon(name)`, `empty(icon, text)` |
 
 ## Tokens
 - **Type:** SF Pro on Apple devices, Segoe UI Variable on Windows. Page titles 30/36
