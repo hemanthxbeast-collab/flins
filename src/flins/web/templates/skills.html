@@ -1,33 +1,39 @@
 {% extends "base.html" %}
+{% import "_design/ui.html" as ui %}
 {% block body %}
-<h2 style="margin-top:0">Skills</h2>
-<p class="muted">Skills suggest replies or add facts. They never send, and only you can switch one on.</p>
+<header class="page-head">
+  <h2>Skills</h2>
+  <p class="lede">Skills suggest replies or add facts. They never send, and only you can switch one on.</p>
+</header>
 
-<h3>Waiting for your review</h3>
+<h3 class="section-title">Waiting for your review</h3>
 {% if waiting %}
   {% for w in waiting %}
-  <div class="card">
-    <b>{{ w.name }}</b>
-    {% if w.review %}<span class="chip">{{ w.review.status }}</span>{% endif %}
-    {% if not w.current %}<span class="chip">changed since it was submitted</span>{% endif %}
-    <span class="muted">· submitted {{ w.submitted_at|local('%d %b %H:%M') }}</span>
-    <div class="muted" style="margin:6px 0">Hermes says: {{ w.summary }}</div>
+  <article class="card">
+    <div class="row">
+      <b class="title-3">{{ w.name }}</b>
+      {% if w.review %}<span class="chip">{{ w.review.status }}</span>{% endif %}
+      {% if not w.current %}<span class="chip warn">changed since it was submitted</span>{% endif %}
+      <span class="muted small">submitted {{ w.submitted_at|local('%d %b %H:%M') }}</span>
+      <span class="spacer"></span>
+      <a class="chip" href="/skills/review/{{ w.name }}">Review →</a>
+    </div>
+    <div class="muted mt-75">Hermes says: {{ w.summary }}</div>
     {% if w.review and w.review.note %}<div class="muted">Your note: {{ w.review.note }}</div>{% endif %}
-    <a href="/skills/review/{{ w.name }}">Review →</a>
-  </div>
+  </article>
   {% endfor %}
 {% else %}
   <p class="muted">Nothing waiting.</p>
 {% endif %}
 
-<h3>Installed</h3>
-<table>
+<h3 class="section-title">Installed</h3>
+<div class="table"><table>
   <tr><th>Skill</th><th>Version</th><th>Status</th><th>Runs for</th><th></th></tr>
   {% for s in installed %}
   <tr>
     <td><b>{{ s.name }}</b>{% if s.manifest %}<div class="muted">{{ s.manifest.description }}</div>{% endif %}</td>
-    <td>{{ s.manifest.version if s.manifest else "?" }}</td>
-    <td>{{ s.status }}{% if s.problem %}<div class="muted">{{ s.problem }}</div>{% endif %}</td>
+    <td class="num">{{ s.manifest.version if s.manifest else "?" }}</td>
+    <td>{% if s.status == "enabled" %}<span class="chip on">{{ s.status }}</span>{% else %}<span class="chip">{{ s.status }}</span>{% endif %}{% if s.problem %}<div class="muted">{{ s.problem }}</div>{% endif %}</td>
     <td>{% if s.manifest %}{{ (s.manifest.triggers.categories + s.manifest.triggers.commands)|join(", ") }}{% endif %}</td>
     <td>
       {% if s.status == "enabled" %}
@@ -36,18 +42,18 @@
         <button class="danger">Disable</button>
       </form>
       {% elif s.status in ("not approved", "disabled", "changed") %}
-      <span class="muted">enable with: flins skills enable {{ s.name }}</span>
+      <span class="muted small">enable with: <code>flins skills enable {{ s.name }}</code></span>
       {% endif %}
     </td>
   </tr>
   {% else %}
   <tr><td colspan="5" class="muted">No skills installed.</td></tr>
   {% endfor %}
-</table>
+</table></div>
 
-<h3>Your requests for Hermes</h3>
+<h3 class="section-title">Your requests for Hermes</h3>
 {% if requests %}
-  <ul>{% for r in requests %}<li><span class="muted">{{ r.id }}</span> {{ r.title }}</li>{% endfor %}</ul>
+  <section class="card">{% for r in requests %}<div class="list-row"><span class="when">{{ r.id }}</span><span>{{ r.title }}</span></div>{% endfor %}</section>
 {% else %}
   <p class="muted">None. Say "make a skill that …" by voice or in your self-chat.</p>
 {% endif %}

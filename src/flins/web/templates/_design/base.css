@@ -1,0 +1,78 @@
+/* FLINS design system, layer 2: base elements and named text styles. */
+
+*, *::before, *::after { box-sizing: border-box; min-width: 0; }
+html { -webkit-text-size-adjust: 100%; background: var(--bg); }
+body {
+  margin: 0;
+  background: transparent;  /* the page colour is on html, so the wallpaper layer shows */
+  color: var(--ink);
+  font: 400 16px/24px var(--font);
+  letter-spacing: -0.01em;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+  min-height: 100vh;
+}
+
+/* The wallpaper: a fixed layer of soft light the glass can pick up. Fixed on its own
+   layer (not background-attachment) so scrolling stays cheap. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(60vmax 50vmax at 8% -10%, var(--wall-a), transparent 62%),
+    radial-gradient(50vmax 45vmax at 100% 8%, var(--wall-b), transparent 60%),
+    radial-gradient(55vmax 50vmax at 70% 110%, var(--wall-c), transparent 62%),
+    var(--bg);
+  pointer-events: none;
+}
+
+h1, h2, h3, h4 { margin: 0; font-weight: 600; letter-spacing: -0.022em; text-wrap: balance; }
+h2 { font-size: 30px; line-height: 36px; }   /* Heading 4: page titles */
+h3 { font-size: 20px; line-height: 28px; }   /* Heading 6: section titles */
+p { margin: 0 0 var(--s-100); text-wrap: pretty; }
+p:last-child { margin-bottom: 0; }
+ul { margin: var(--s-75) 0; padding-left: var(--s-300); }
+li + li { margin-top: var(--s-50); }
+a { color: var(--accent); text-decoration: none; transition: opacity var(--t) var(--ease); }
+a:hover { opacity: 0.72; }
+b, strong { font-weight: 600; }
+code {
+  font: 500 13px/20px var(--font-mono);
+  background: var(--surface-sunk);
+  padding: 1px var(--s-50);
+  border-radius: 6px;
+  overflow-wrap: anywhere;
+}
+pre {
+  font: 13px/20px var(--font-mono);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  overflow-x: auto;
+  background: var(--surface-sunk);
+  border-radius: var(--r-md);
+  padding: var(--s-200);
+  margin: var(--s-100) 0;
+}
+:focus { outline: none; }
+:focus-visible { box-shadow: var(--focus); border-radius: var(--r-sm); }
+
+/* named text styles */
+.heading-4 { font-size: 30px; line-height: 36px; font-weight: 600; letter-spacing: -0.024em; }
+.heading-6 { font-size: 20px; line-height: 28px; font-weight: 600; letter-spacing: -0.02em; }
+.title-2 { font-size: 18px; line-height: 28px; font-weight: 500; }
+.title-3 { font-size: 16px; line-height: 24px; font-weight: 500; }
+.body-6, .small { font-size: 14px; line-height: 20px; }
+.caption-4 { font-size: 12px; line-height: 16px; font-weight: 500; }
+.muted { color: var(--ink-2); }
+.faint { color: var(--ink-3); }
+.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+.skip {
+  position: absolute; left: var(--s-200); top: -60px; z-index: 50;
+  background: var(--accent); color: var(--accent-ink);
+  padding: var(--s-75) var(--s-100); border-radius: var(--r-pill);
+}
+.skip:focus { top: var(--s-200); }
+.sprite { position: absolute; width: 0; height: 0; overflow: hidden; }

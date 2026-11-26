@@ -1,11 +1,16 @@
 {% extends "base.html" %}
+{% import "_design/ui.html" as ui %}
 {% block body %}
-<div class="card">
-  <p style="margin-top:0">Tiers decide how much FLINS may do for each person:
+<header class="page-head">
+  <h2>Contacts</h2>
+  <p class="lede">Tiers decide how much FLINS may do for each person:
     <b>inner</b> (close family: holding replies only), <b>trusted</b> (may get full replies in working mode),
     <b>known</b> (drafts for your approval), <b>unknown</b> (just tells you), <b>blocked</b> (ignored).</p>
+</header>
+
+<div class="card toolbar">
   <form class="row" method="get" action="/contacts">
-    <input type="search" name="q" value="{{ q }}" placeholder="Search name or number">
+    <input class="field" type="search" name="q" value="{{ q }}" placeholder="Search name or number">
     <select name="tier">
       <option value="">all tiers</option>
       {% for t in tiers %}<option value="{{ t }}" {% if t == tier %}selected{% endif %}>{{ t }} ({{ counts.get(t, 0) }})</option>{% endfor %}
@@ -22,13 +27,13 @@
 </div>
 {% endif %}
 
-<table>
+<div class="table"><table>
   <tr><th>Name</th><th>WhatsApp</th><th>Tier</th><th>Unreviewed AI replies</th></tr>
   {% for c in rows %}
   <tr>
-    <td>{% if c.display_name %}{{ c.display_name }}{% if c.push_name and c.push_name != c.display_name %}<div class="muted" style="font-size:12.5px">calls themselves "{{ c.push_name }}"</div>{% endif %}
-        {% else %}~{{ c.push_name or "—" }}<div class="muted" style="font-size:12.5px">not in your contacts: the name is whatever they chose</div>{% endif %}</td>
-    <td class="muted" style="font-size:13px">{{ c.wa_jid.split("@")[0] }}</td>
+    <td>{% if c.display_name %}<span class="title-3">{{ c.display_name }}</span>{% if c.push_name and c.push_name != c.display_name %}<div class="muted caption-4">calls themselves "{{ c.push_name }}"</div>{% endif %}
+        {% else %}~{{ c.push_name or "—" }}<div class="muted caption-4">not in your contacts: the name is whatever they chose</div>{% endif %}</td>
+    <td class="muted num">{{ c.wa_jid.split("@")[0] }}</td>
     <td>
       <form class="inline" method="post" action="/contacts/{{ c.id }}/tier">
         <input type="hidden" name="token" value="{{ token }}">
@@ -37,11 +42,11 @@
         <button>Save</button>
       </form>
     </td>
-    <td style="font-size:13px">
+    <td>
       {% if c.auto is not none %}
         <div class="muted">{{ c.auto }}</div>
         {% if c.auto_optin and not c.tier_allows_auto %}<div class="muted">This tier never goes above {{ "holding replies" if c.tier == "inner" else "drafts" }}; it needs a tier that allows AUTO.</div>{% endif %}
-        <form class="inline" method="post" action="/contacts/{{ c.id }}/auto">
+        <form class="inline mt-75" method="post" action="/contacts/{{ c.id }}/auto">
           <input type="hidden" name="token" value="{{ token }}">
           <input type="hidden" name="back" value="/contacts?q={{ q|urlencode }}&tier={{ tier|urlencode }}">
           {% if c.auto_optin %}<button name="on" value="0">Turn off</button>
@@ -51,6 +56,6 @@
     </td>
   </tr>
   {% endfor %}
-</table>
+</table></div>
 {% if rows|length == 300 %}<p class="muted">Showing the first 300. Search to narrow down.</p>{% endif %}
 {% endblock %}

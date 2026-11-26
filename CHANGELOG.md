@@ -1,5 +1,23 @@
 # Changelog
 
+## 0.23.0: dashboard redesign (2026-11-26)
+- **A new look for every page**: a floating glass navigation bar with icons, glass toolbars,
+  buttons, chips and status pill over a soft wallpaper; near-solid content panels; system
+  fonts (SF Pro / Segoe UI Variable); one accent colour; light and dark.
+- **A design system** in `src/flins/web/templates/_design/` (tokens, base, components, icon
+  sprite, macros) documented in `docs/DESIGN.md`. All 49 inline `style=""` attributes are gone.
+- Chat is shown as message bubbles with a glass composer; Home leads with big numbers;
+  Decision and Automations use two balanced columns; empty states have an icon.
+- The current page is marked in the menu; skip link; visible focus rings; tables scroll on
+  phones; on phones the menu is an icon strip.
+- Safety states stay opaque: Stop is solid red, destructive buttons are never glass,
+  URGENT and HIGH keep full contrast. The QR code always sits on white.
+- Respects *reduce transparency* (solid material, wallpaper kept), *reduce motion* and
+  *increase contrast*. No entrance animations, since some pages refresh by themselves.
+- The security policy is unchanged: no web fonts, images or scripts.
+- Checked in the browser with made-up data on a throwaway project: desktop and phone,
+  light and dark, with and without transparency.
+
 ## 0.22.0: phase 9, polish (2026-11-13)
 - **Home** (`/home`): mode, drafts waiting, today's tasks, who is on hold, what is switched
   on, the last things FLINS did.

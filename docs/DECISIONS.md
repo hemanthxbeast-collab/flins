@@ -2,6 +2,23 @@
 
 Short records of choices made while building. Newest first.
 
+## Dashboard redesign (2026-11-26)
+- **Glass on the chrome, not the content.** Blurring every card would cost GPU time on a
+  page with up to 100 cards, on a laptop whose GPU also runs speech recognition and the
+  local model, and makes long text harder to read. Apple's own pattern is the same.
+- **CSS included, not served.** The styles are Jinja includes inside `<style>`, so the
+  content security policy keeps `style-src 'unsafe-inline'` with no `'self'`, and the
+  package needs no static file route.
+- **System fonts.** Web fonts would need the policy loosened; SF Pro and Segoe UI Variable
+  are the platform faces and look right on each.
+- **Reduce transparency is honoured.** This PC reports it (Windows Transparency effects is
+  off), which is why the glass first looked flat in testing. The fallback keeps the
+  wallpaper and uses a solid material rather than dropping to plain grey.
+- **The status pill moved into the page** (floated beside the title): inside the sticky bar
+  it wrapped to a second line and covered content when scrolling.
+- **Home stat labels no longer repeat the number** ("2" over "tasks today"); the test now
+  reads the numbers from the stat values.
+
 ## Phase 9: polish (2026-11-13)
 - **`/` stays the Inbox.** Home is a new page and first in the menu, so bookmarks and the
   existing tests keep working.

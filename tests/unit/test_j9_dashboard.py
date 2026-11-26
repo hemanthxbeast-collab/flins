@@ -84,7 +84,9 @@ def test_home_shows_what_flins_is_doing(dash: TestClient) -> None:
     assert r.status_code == 200
     html = r.text
     assert "FLINS right now" in html and "Normal mode" in html
-    assert "2 tasks today" in html and "1 overdue" in html and "1 on hold" in html
+    stats = [x.split("</span>")[0] for x in html.split('class="value">')[1:]]
+    assert stats[:4] == ["0", "2", "1", "1"]  # drafts, tasks today, overdue, on hold
+    assert "tasks today" in html and 'class="card stat alert"' in html
     assert "call the bank (today 19:00)" in html and "lab report" in html
     assert "stand-up notes" not in html  # tomorrow's
     assert "Rahul until 16:00" in html

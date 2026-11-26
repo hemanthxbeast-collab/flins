@@ -541,7 +541,8 @@ def test_dashboard_chat(project: Path) -> None:
         html = client.get("/chat").text
         assert "what is 2+2?" in html and "&lt;b&gt;Four.&lt;/b&gt;" in html  # escaped
         assert "can't send or approve" in html
-        assert '<a href="/chat">Chat</a>' in html
+        assert 'href="/chat" aria-current="page"' in html
+        assert '<span class="label">Chat</span>' in html
     with sqlite3.connect(settings.db_path) as c:
         rows = c.execute(
             "SELECT source, route FROM conversation_turns WHERE role='assistant'"

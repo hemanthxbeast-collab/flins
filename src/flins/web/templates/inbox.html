@@ -1,11 +1,17 @@
 {% extends "base.html" %}
+{% import "_design/ui.html" as ui %}
 {% block head %}<meta http-equiv="refresh" content="15">{% endblock %}
 {% block body %}
-<div class="card row">
-  <span>{% if dry_run %}<span class="chip">dry run: nothing is sent</span>{% else %}<span class="chip urgent">sending is ON for approved drafts</span>{% endif %}
-  <span class="chip">AI today: {{ llm_calls }} calls, ${{ "%.3f"|format(cost) }}</span></span>
-  <span style="flex:1"></span>
-  {% for label, cmd, cls in [("Stop", "stop", "danger"), ("Resume", "resume", ""), ("I'm done", "I'm done", "")] %}
+<header class="page-head">
+  <h2>Inbox</h2>
+  <p class="lede">Every message FLINS looked at, what it did, and why.</p>
+</header>
+
+<div class="card toolbar row">
+  {% if dry_run %}<span class="chip">dry run: nothing is sent</span>{% else %}<span class="chip urgent">sending is ON for approved drafts</span>{% endif %}
+  <span class="chip">AI today: {{ llm_calls }} calls, ${{ "%.3f"|format(cost) }}</span>
+  <span class="spacer"></span>
+  {% for label, cmd, cls in [("Stop", "stop", "stop"), ("Resume", "resume", ""), ("I'm done", "I'm done", "")] %}
   <form class="inline" method="post" action="/mode">
     <input type="hidden" name="token" value="{{ token }}">
     <input type="hidden" name="text" value="{{ cmd }}">
@@ -14,33 +20,33 @@
   {% endfor %}
   <form class="inline" method="post" action="/mode">
     <input type="hidden" name="token" value="{{ token }}">
-    <input type="text" name="text" placeholder="working mood till 6pm" size="22">
+    <input class="compact" type="text" name="text" placeholder="working mood till 6pm" size="22">
     <button>Set</button>
   </form>
 </div>
 
 {% if not rows %}
-  <p class="muted">No decisions yet. Messages appear here as they arrive while <code>flins run</code> is running.</p>
+  {{ ui.empty("inbox", "No decisions yet. Messages appear here as they arrive while flins run is running.") }}
 {% endif %}
 
 {% for r in rows %}
-<div class="card">
+<article class="card">
   <div class="row">
-    <b>{{ r.who }}</b>{% if r.is_group %}<span class="chip">group</span>{% endif %}
+    <b class="title-3">{{ r.who }}</b>{% if r.is_group %}<span class="chip">group</span>{% endif %}
     <span class="chip">{{ r.contact_tier }}</span>
-    <span class="muted">{{ r.created_at|local('%d %b %H:%M') }} · {{ r.mode|lower }}</span>
-    <span style="flex:1"></span>
-    {% if r.escalate %}<span class="urgent">URGENT</span>{% endif %}
-    <span class="lvl-{{ r.action }}">{{ r.words }}</span>
-    <a href="/decision/{{ r.id }}">why?</a>
+    <span class="muted small">{{ r.created_at|local('%d %b %H:%M') }} · {{ r.mode|lower }}</span>
+    <span class="spacer"></span>
+    {% if r.escalate %}<span class="chip urgent">URGENT</span>{% endif %}
+    <span class="lvl-{{ r.action }} small">{{ r.words }}</span>
+    <a class="small" href="/decision/{{ r.id }}">why?</a>
   </div>
-  <div>{{ r.texts }}</div>
-  <div class="muted" style="font-size:13px">
+  <div class="mt-75">{{ r.texts }}</div>
+  <div class="meta">
     {{ r.category }}{% if r.hard_rule %} · rules: {{ r.hard_rule }}{% endif %}
   </div>
   {% if r.draft %}
     <div class="draft {% if r.would_send %}send{% endif %}">{{ r.draft }}</div>
-    <div class="muted" style="font-size:13px">
+    <div class="meta">
       {% if r.short_id %}#{{ r.short_id }} · {% endif %}
       {% if r.send_status == "sent" %}<b class="lvl-auto">{% if r.send_kind == "auto" %}sent automatically{% else %}sent{% endif %}</b>
       {% elif r.send_status == "queued" %}<b>sending…</b>
@@ -51,14 +57,14 @@
       {% if r.guard_failures %} · guard: {{ r.guard_failures|join("; ") }}{% endif %}
     </div>
     {% if r.can_approve %}
-    <div class="row" style="margin-top:6px">
+    <div class="row mt-100">
       <form class="inline" method="post" action="/approvals/{{ r.approval_id }}">
         <input type="hidden" name="token" value="{{ token }}"><input type="hidden" name="action" value="approve">
-        <button>Approve &amp; send</button>
+        <button class="primary">Approve &amp; send</button>
       </form>
-      <form class="inline row" method="post" action="/approvals/{{ r.approval_id }}">
+      <form class="inline grow" method="post" action="/approvals/{{ r.approval_id }}">
         <input type="hidden" name="token" value="{{ token }}"><input type="hidden" name="action" value="edit">
-        <input type="text" name="text" value="{{ r.draft }}" size="40">
+        <input class="field" type="text" name="text" value="{{ r.draft }}" size="40">
         <button>Edit &amp; send</button>
       </form>
       <form class="inline" method="post" action="/approvals/{{ r.approval_id }}">
@@ -68,6 +74,6 @@
     </div>
     {% endif %}
   {% endif %}
-</div>
+</article>
 {% endfor %}
 {% endblock %}

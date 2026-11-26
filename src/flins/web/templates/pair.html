@@ -1,8 +1,12 @@
 {% extends "base.html" %}
+{% import "_design/ui.html" as ui %}
 {% block head %}{% if running %}<meta http-equiv="refresh" content="3">{% endif %}{% endblock %}
 {% block body %}
-<div class="card">
-  <h2 style="margin-top:0">WhatsApp</h2>
+<header class="page-head">
+  <h2>WhatsApp</h2>
+  <p class="lede">FLINS links to WhatsApp as a device, like WhatsApp Web, and reads your chats from this PC.</p>
+</header>
+<section class="card">
   {% if paired and not running %}
     <p class="lvl-auto">FLINS is paired with your WhatsApp as a linked device.</p>
     {% if state and state.state == "paired" %}<p>Paired just now. Restart <code>flins run</code> so it connects.</p>{% endif %}
@@ -10,7 +14,7 @@
   {% elif running %}
     {% if qr %}
       <p>On your phone: WhatsApp → Settings → <b>Linked devices</b> → <b>Link a device</b>, then scan:</p>
-      <div style="background:#fff;display:inline-block;padding:8px;border-radius:6px">{{ qr }}</div>
+      <div class="qr">{{ qr }}</div>
       <p class="muted">The code changes every ~20 seconds; this page refreshes by itself.</p>
     {% elif state and state.state == "paired" %}
       <p class="lvl-auto">Paired{% if state.name %} as {{ state.name }}{% endif %}. Finishing up…</p>
@@ -19,11 +23,11 @@
     {% endif %}
   {% else %}
     {% if state and state.state == "failed" %}<p class="urgent">{{ state.reason }}</p>{% endif %}
-    <p>FLINS isn't paired with WhatsApp yet. It links as a device, like WhatsApp Web, and reads your chats from this PC.</p>
-    <form method="post" action="/pair">
+    <p>FLINS isn't paired with WhatsApp yet.</p>
+    <form method="post" action="/pair" class="mt-100">
       <input type="hidden" name="token" value="{{ token }}">
-      <button>Show the QR code</button>
+      <button class="primary">Show the QR code</button>
     </form>
   {% endif %}
-</div>
+</section>
 {% endblock %}

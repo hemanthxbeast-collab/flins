@@ -3,7 +3,7 @@
 Local-first personal voice assistant that can handle WhatsApp for you while you work.
 Full design: [docs/SPEC.md](docs/SPEC.md). Build instructions for Claude Code: [CLAUDE.md](CLAUDE.md).
 
-**Status:** 0.22.0. FLINS handles WhatsApp while you're busy (holding replies by itself, real
+**Status:** 0.23.0. FLINS handles WhatsApp while you're busy (holding replies by itself, real
 answers when you approve), and you can **talk to it** like an assistant: by voice, in your
 "Message yourself" chat, in a terminal, or on the dashboard. It is growing into a full personal
 assistant in phases: [docs/JARVIS_ARCHITECTURE.md](docs/JARVIS_ARCHITECTURE.md) (all nine phases done).
@@ -263,7 +263,10 @@ self-chat (there, start with "FLINS, ...").
 Settings: `assistant.chats` (`enabled`, `max_messages`, `days`, `summarise`).
 
 ## The dashboard at a glance
-Open http://127.0.0.1:8765 while FLINS runs (or `uv run flins dashboard`).
+Open http://127.0.0.1:8765 while FLINS runs (or `uv run flins dashboard`). It follows your
+system's light or dark setting. The glass effect needs Windows' *Transparency effects* on
+(Settings → Personalisation → Colours); with it off, panels are solid instead. The design
+rules are in [docs/DESIGN.md](docs/DESIGN.md).
 
 | Page | What it is for |
 |---|---|

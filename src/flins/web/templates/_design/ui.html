@@ -1,0 +1,16 @@
+{# FLINS design system, layer 4: small markup macros. #}
+{% macro icon(name, cls="") -%}
+<svg class="icon {{ cls }}" aria-hidden="true" focusable="false"><use href="#i-{{ name }}"></use></svg>
+{%- endmacro %}
+
+{% macro head(title, lede="") -%}
+<header class="page-head">
+  <h2>{{ title }}</h2>
+  {% if lede %}<p class="lede">{{ lede }}</p>{% endif %}
+  {{ caller() if caller is defined else "" }}
+</header>
+{%- endmacro %}
+
+{% macro empty(name, text) -%}
+<div class="card empty">{{ icon(name) }}<p>{{ text }}</p></div>
+{%- endmacro %}
